@@ -416,7 +416,7 @@ export default function Home() {
           </a>
           <div className="badge">Kenya · County-level · Historical</div>
           <h1>Super El Niño Mapper <b>- Kenya</b></h1>
-          <p>How the <b>1997–98</b>, <b>2009–10</b>, and <b>2015–16</b> El Niño floods affected Kenya, plus a county-level <b>2026 outlook</b>, live weather, and the Atlantic hurricane record across ENSO phases.</p>
+          <p>How the <b>2015–16</b>, <b>2009–10</b>, and <b>1997–98</b> El Niño events hit Kenya’s 47 counties, plus a county-level <b>2026 outlook</b>. Explore flood hotspots, landslides, disease risk, and where the rains helped; hover a county or click for its record. See how ENSO phases the Atlantic hurricane season, 2007–2025, and use the Weather tab for live conditions and a 7-day outlook.</p>
         </div>
         <nav className="tabs" aria-label="Map views">
           {TABS.map((tab, index) => 'separator' in tab ? (

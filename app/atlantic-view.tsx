@@ -3,6 +3,13 @@ import seasons from './atlantic.json';
 type Season = (typeof seasons)[number];
 type Phase = 'ln' | 'en' | 'nu';
 
+const SST_REGIONS = [
+  { name: 'Niño 1+2', value: '≥ +3.0 °C', color: '#f472b6' },
+  { name: 'Niño 3', value: '≥ +3.0 °C', color: '#fbbf24' },
+  { name: 'Niño 3.4', value: '≥ +2.6 °C', color: '#a78bfa' },
+  { name: 'Niño 4', value: '+1.2 °C', color: '#34d399' },
+] as const;
+
 const PHASES: Record<Phase, { label: string; color: string }> = {
   ln: { label: 'La Niña', color: '#7dd3fc' },
   en: { label: 'El Niño', color: '#fb923c' },
@@ -84,17 +91,39 @@ export default function AtlanticView() {
         <div className="lg"><span className="sw major-swatch" />Dark base = major hurricanes (Cat 3+)</div>
       </div>
 
-      <div className="world-strip card pad">
-        <div className="wtitle">WORLD · EQUAL EARTH — true-area projection</div>
-        <svg viewBox="0 0 1000 486" preserveAspectRatio="xMidYMid meet" role="img" aria-label="World map showing Kenya and the Niño 3.4 region">
-          <path className="world-land" d="M125 96 L245 48 L355 64 L430 118 L386 188 L278 208 L190 178 Z M420 205 L505 165 L610 188 L670 248 L605 318 L500 300 L448 260 Z M650 80 L760 45 L865 86 L890 156 L810 190 L720 164 Z M555 330 L625 322 L682 385 L650 445 L575 425 Z" />
-          <path className="world-land" d="M300 230 L356 248 L330 352 L285 410 L250 340 Z M730 220 L820 205 L900 260 L870 330 L790 318 Z" />
-          <rect className="nino-box" x="125" y="218" width="138" height="48" rx="3" />
-          <circle className="kenya-ring" cx="655" cy="260" r="17" />
-          <circle className="kenya-dot" cx="655" cy="260" r="6.5" />
-        </svg>
-        <div className="world-caption"><span><i className="kenya-key" />Kenya</span><span><i className="nino-key" />Niño 3.4 · +1.8 °C</span><span>Equal Earth · true area</span></div>
-      </div>
+      <section className="sst-strip card pad" aria-labelledby="sst-title">
+        <h3 className="sst-title" id="sst-title">SEA SURFACE TEMPERATURE ANOMALY · NASA MUR · 26 NOV 2026</h3>
+        <div className="sst-regions">
+          {SST_REGIONS.map((region) => (
+            <div className="sst-region" key={region.name}>
+              <i style={{ background: region.color }} />
+              <b>{region.name}</b>
+              <span>{region.value}</span>
+            </div>
+          ))}
+          <p className="sst-note">Area-weighted mean of the daily field · boxes with areas above +3 °C indicate a lower bound.</p>
+        </div>
+        <img
+          className="sst-map"
+          src="/assets/enso-sst-map.svg"
+          width={1000}
+          height={487}
+          alt="NASA sea-surface temperature anomalies on an Equal Earth map, with Kenya and the Niño 3.4 region outlined"
+        />
+        <div className="sst-legend" aria-label="Sea-surface temperature anomaly scale">
+          <i />
+          <span>-3</span><span>-2</span><span>-1</span><span className="zero">0</span>
+          <span>+1</span><span>+2</span><span>≥+3 °C</span>
+        </div>
+        <div className="sst-caption">
+          <span><i className="kenya-key" />Kenya</span>
+          <span><i className="nino-key" />Niño 3.4 box</span>
+          <span>Equal Earth · true area</span>
+        </div>
+        <p className="sst-source">
+          Sea-surface temperature anomaly for 26 November 2026 from NASA’s MUR (GHRSST L4) analysis, served by NASA GIBS; anomaly against the product’s own climatology. Colour scale is NASA’s published ramp and saturates at ±3 °C. Off the Kenyan coast (38–48 °E, 6 °S–4 °N) the western Indian Ocean is +1.2 °C above climatology — the warm-pool side of the same signal that loads the OND rains. Ocean only; land uses the country outlines.
+        </p>
+      </section>
 
       <h3 className="h atl-section-title">Annual breakdown, 2007–2025</h3>
       <div className="tablewrap">
